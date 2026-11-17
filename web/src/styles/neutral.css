@@ -1,0 +1,99 @@
+/* =====================================================================================================
+   Neutral portal look: white cards on light grey, black text, black pill buttons, soft shadows.
+   Scoped to the sign-in page, family portal and staff portal only; the public website keeps its colours.
+   Loaded last in main.tsx.
+   ===================================================================================================== */
+.shell, .fam, .auth-page {
+  --paper: #f4f4f5; --paper-2: #ebebed; --card: #ffffff;
+  --line: #e5e5e8; --ink: #111113; --grey: #66666c; --grey-soft: #ececef;
+  --forest: #111113; --forest-2: #2b2b30;
+  --sage: #d0d0d5; --sage-soft: #f0f0f2; --olive: #e3e3e7; --olive-soft: #f6f6f7; --sand: #c9c9cf;
+  --danger: #b3261e; --danger-soft: #fbe9e7; --ok: #111113;
+  --r: 24px; --r-sm: 14px;
+  --shadow: 0 1px 2px rgba(0,0,0,.04), 0 12px 32px rgba(0,0,0,.06);
+  background: var(--paper); color: var(--ink);
+}
+.shell h1, .shell h2, .shell h3, .shell h4, .fam h1, .fam h2, .fam h3, .fam h4, .auth-page h1, .auth-page h2 {
+  font-family: var(--font-body); font-weight: 560; letter-spacing: -.035em; font-variation-settings: normal;
+}
+.shell h1, .fam h1 { font-weight: 520; letter-spacing: -.04em; }
+
+/* surfaces */
+.shell .panel, .fam .panel, .shell .card, .fam .card, .shell .bento > *, .fam .fam-tile, .fam .fam-link, .fam .fam-row-card {
+  border-color: transparent; box-shadow: var(--shadow); border-radius: var(--r);
+}
+.shell .panel.soft, .fam .panel.soft { background: var(--card); box-shadow: var(--shadow); border-color: transparent; }
+.shell .tbl-wrap { border-radius: var(--r); box-shadow: var(--shadow); border-color: transparent; background: var(--card); }
+.shell table th { background: #fafafb; color: var(--grey); }
+
+/* top bars and navigation */
+.shell-top, .fam-top { background: color-mix(in srgb, var(--paper) 88%, transparent); border-bottom-color: transparent; }
+.pillnav { background: rgba(255,255,255,.9); border-color: transparent; box-shadow: var(--shadow); }
+.pn.on { color: #fff; } .pn-bg { background: #111113; }
+.avatar { background: #111113; }
+.sp.active { background: #fff; color: #111113; border-color: transparent; box-shadow: var(--shadow); }
+.side { background: #111113; }
+.fam-top .fam-nav, .fam-nav { background: rgba(255,255,255,.92); border-color: transparent; box-shadow: var(--shadow); }
+.bottombar { background: rgba(255,255,255,.96); border-color: transparent; }
+.bb.active, .fam-tab.active { background: #111113; color: #fff; }
+.tabs button.on { color: #111113; }
+.tabs .bar { background: #111113; }
+
+/* buttons */
+.shell .btn, .fam .btn, .auth-page .auth-btn { background: #111113; border-color: #111113; color: #fff; }
+.shell .btn:hover, .fam .btn:hover, .auth-page .auth-btn:hover { background: #2b2b30; border-color: #2b2b30; }
+.shell .btn.ghost, .fam .btn.ghost { background: transparent; color: #111113; border-color: #cfcfd5; }
+.shell .btn.ghost:hover, .fam .btn.ghost:hover { background: #111113; color: #fff; border-color: #111113; }
+.shell .btn.light, .fam .btn.light { background: #fff; color: #111113; border-color: #fff; }
+.shell .btn.danger, .fam .btn.danger { background: var(--danger); border-color: var(--danger); }
+
+/* hero cards: white, large, light headline */
+.fam-hero, .dash-hero {
+  background: #fff; color: #111113; border: 0; box-shadow: var(--shadow); border-radius: 28px;
+}
+.fam-hero::after, .dash-hero::after { border-color: rgba(0,0,0,.08); }
+.fam-hero h1, .dash-hero h1 { color: #111113; font-weight: 500; letter-spacing: -.045em; }
+.fam-hero p, .dash-hero p { color: var(--grey); }
+.fam-hero .eyebrow, .dash-hero .eyebrow, .fam-hero .eyebrow::before { color: var(--grey); }
+.fam-hero .eyebrow::before, .dash-hero .eyebrow::before { background: #c4c4ca; }
+.dash-hero .chips button, .dash-hero .chips a, .dash-hero .hero-actions > * { background: #f4f4f5; color: #111113; border-color: transparent; }
+.dash-hero button, .dash-hero a { color: inherit; }
+
+/* chips, badges, status */
+.badge, .chip { background: #ececef; color: #2b2b30; }
+.badge.on, .badge.active, .badge.contacted, .badge.read, .chip.sage { background: #e8e8ec; color: #111113; }
+.badge.new { background: #111113; color: #fff; }
+.badge.suspended, .badge.off { background: var(--danger-soft); color: var(--danger); }
+.fchip { background: #ececef; color: #2b2b30; }
+
+/* forms */
+.shell .field input, .shell .field select, .shell .field textarea, .fam .field input, .fam .field select, .fam .field textarea,
+.shell .input, .fam .input, .shell select.input, .auth-page .auth-form .field input {
+  background: #fff; border: 1px solid #dcdce0; border-radius: 14px; color: #111113;
+}
+.shell .field input:focus, .shell .field select:focus, .shell .field textarea:focus, .fam .field input:focus, .fam .field select:focus,
+.fam .field textarea:focus, .shell .input:focus, .auth-page .auth-form .field input:focus { border-color: #111113; box-shadow: 0 0 0 3px rgba(17,17,19,.08); }
+.field > label, .field > .lbl, .auth-form .field > label, .auth-form h2, .auth-form .hint a { color: #111113; }
+
+/* sign-in page */
+.auth-page { background: linear-gradient(160deg, #ececee, #f7f7f8 55%, #e9e9ec); }
+.auth-card { background: #fff; box-shadow: var(--shadow); }
+.auth-open { background: #fff; color: #111113; }
+@media (max-width: 860px) { .auth-page { background: #1b1b1e; } .auth-card { background: #1b1b1e; } }
+
+/* links and focus */
+.link-arrow { color: #111113; border-bottom-color: #c4c4ca; }
+.shell :focus-visible, .fam :focus-visible, .auth-page :focus-visible { outline-color: #111113; }
+
+/* use the clean sans for numbers and brand text too */
+.shell, .fam, .auth-page { --font-display: var(--font-body); }
+
+/* hero text that was written for a dark background */
+.fam-hero .eyebrow, .dash-hero .eyebrow, .fam-hero p, .dash-hero p, .fam-hero [style*="sand"], .fam-hero [style*="#e9e2da"], .dash-hero [style*="#e9e2da"] { color: var(--grey) !important; }
+.fam-hero > *, .fam-hero span { color: inherit; }
+.fam-hero .chip, .fam-hero .badge { color: #2b2b30 !important; }
+.fam-hero .eyebrow::before, .dash-hero .eyebrow::before { background: #c4c4ca; }
+.quick a, .quick button { background: #f4f4f5 !important; color: #111113 !important; border: 1px solid #e5e5e8 !important; }
+.quick a:hover, .quick button:hover { background: #111113 !important; color: #fff !important; border-color: #111113 !important; }
+.fam-hero .muted, .fam-hero [style*="#e9e2da"] { color: var(--grey) !important; }
+@media (max-width: 700px) { .fam-hero::after, .dash-hero::after { display: none; } }
